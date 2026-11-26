@@ -25,10 +25,6 @@ content:
   - url: .
     branches: HEAD
     start_path: community
-  - url: https://github.com/Coderic/Sandbox.git
-    branches: gh-pages
-    start_path: docs/ROOT
-    component_name: sandbox-docs
 ui: 
   bundle:
     url: https://coderic.github.io/theme-docs/ui-bundle.zip
