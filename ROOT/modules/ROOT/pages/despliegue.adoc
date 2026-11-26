@@ -1,0 +1,274 @@
+= Oferta y despliegue de productos
+:description: Formas de adquirir un producto de Business o de Financial, botones de la página, asistente en la consola, precios, API del portal, workflow de despliegue y Prodaric OS.
+
+Esta página describe lo que la casa tiene que construir para que un producto de Business o de Financial se venda desde su página y se despliegue desde la consola. Hoy no está construido. Cada pieza tiene su incidencia; la lista va al final. La arquitectura de la suite está en xref:suite.adoc[]. Los productos y sus claves están en xref:catalogo.adoc[]. Las preguntas aún abiertas (asistente, precios, Prodaric OS) están en xref:decisiones.adoc[].
+
+== Qué existe hoy
+
+* Ningún repositorio de la organización publica versiones (releases), binarios ni imágenes de contenedor.
+* No hay cliente de escritorio. `coderic-ide` corre en el navegador.
+* No hay `Dockerfile`, `docker-compose`, plantillas de AWS ni Terraform en el meta-repositorio.
+* No hay un repositorio con el código instalable de Clientes, Recursos, Personal, Cuidado, Aprendizaje, Contenidos o Suministro. Los productos de Financial tienen fuentes parciales, sin artefacto (xref:catalogo.adoc#fuentes[Fuentes de código]).
+* No hay tabla de precios de los productos.
+* No hay página de Prodaric OS en ningún portal: `https://coderic.com/prodaric-os/` responde 404. `Coderic/CodericOS` describe la distribución y declara que aún no tiene versión publicada.
+* `https://coderic.com/dashboard/` responde. La consola (`dashboard-app`, React, Vite y PatternFly) inicia sesión con OIDC en `auth.coderic.org` (cliente corporate). Sus rutas `/crm`, `/erp`, `/hrm`, `/ccr`, `/lcm` y `/cms` muestran hoy un marcador vacío. Una ruta desconocida vuelve a la portada de la consola. `https://financial.coderic.com/dashboard/` también responde, con su propia consola (`coderic.financial/dashboard-app`, cliente corporate).
+* La API del portal (`functions/api`, Hono) tiene autenticación y el binding D1 `CORPORATE_DB`, compartido por los portales corporate. No hay migraciones.
+* `coderic-engine` solo tiene el workflow `publish` detrás de `POST /api/organization/workflows`.
+
+Lo que no existe no se enlaza desde una página. Ninguna cifra se publica sin dato.
+
+== Modalidades: las formas de adquirir
+
+Las modalidades sirven para vender. La página del producto explica las formas en que la organización puede adquirirlo. La elección la hace el cliente en el asistente.
+
+On demand::
+Se adquiere como servicio: la organización entra con su cuenta de Coderic y usa el producto en la infraestructura de Coderic, sin instalar servidores.
+Self Hosted::
+Se adquiere para instalarlo: la organización pone el producto en sus propios servidores y lo opera ella. Se instala con Prodaric OS o en otras distribuciones Linux, como explica la página Prodaric OS de Business.
+PaaS Cloud::
+Se adquiere como instancia propia: Coderic opera en su nube una instalación del producto dedicada solo a la organización.
+
+== Recorrido
+
+El recorrido tiene seis tramos: la página, la sesión, el asistente, la ejecución, el resultado y, para Self Hosted, Prodaric OS.
+
+=== 1. Página del producto (Hugo)
+
+La página de cada producto (en Business `https://coderic.com/<clave>/`, en Financial `https://financial.coderic.com/<clave>/`, y sus pares en `/es/`) lleva, en la mitad de texto del jumbotron, las tres formas de adquirirlo y dos botones. La página Hugo no lleva formulario. El componente vive en el tema `hugo-theme-coderic`; cada portal lo usa y no lo copia.
+
+Mercadeo decidió *dos botones separados*, no un botón dividido. Adquirir y solicitar una demo son dos intenciones del mismo peso: un desplegable esconde una detrás de una flecha. Dos enlaces funcionan sin JS y con Tab directo.
+
+[cols="1,2,2"]
+|===
+| | Español | Inglés
+
+| Primario
+| «Adquirir»
+| «Acquire»
+
+| Secundario
+| «Solicitar una demo»
+| «Request a demo»
+|===
+
+[IMPORTANT]
+.Supuesto a confirmar: destino
+====
+* Adquirir: `/dashboard/new?product=<producto>&action=acquire`.
+* Solicitar una demo: `/dashboard/new?product=<producto>&action=demo`.
+* En Business, `<producto>` es `crm`, `erp`, `hrm`, `ccr`, `lcm`, `cms` o `scm`. En Financial, `banking`, `accounting`, `invoicing`, `risks`, `fmi`, `compliance` o `security`. Si el asistente es un paquete compartido, la lista sale del portal, no va fija.
+* La página no envía la modalidad.
+* El asistente de Financial vive en la consola de Financial, no en la de Business.
+====
+
+Los botones no se publican hasta que el asistente responda para ese producto. Mientras tanto, la página muestra las formas de adquirirlo y el enlace a lo que guarda.
+
+=== 2. Sesión (OIDC)
+
+`/dashboard/` exige sesión. Sin sesión, la consola redirige al inicio de sesión en `auth.coderic.org` y vuelve a la misma ruta, con su consulta (`product`, `action`). Con sesión, entra directo. No hay otro proveedor de identidad ni otro flujo de contraseña.
+
+=== 3. Asistente (consola)
+
+La ruta `/dashboard/new` es un configurador por pasos: las opciones del paso a un lado y un resumen fijo al otro, que se actualiza con cada elección. Lo construye `consola` con PatternFly (`Wizard` y un resumen en `Card` o `DescriptionList`).
+
+. *Modalidad.* Tres tarjetas: On demand, Self Hosted y PaaS Cloud, con el mismo texto de la página. Solo las que el manifiesto del producto declara.
+. *Opciones de la modalidad.* Plazo, región, recursos (web, base de datos, almacenamiento, correo) y complementos, tal como los declaran el manifiesto y la fuente de precios. Cada opción muestra su costo solo si hay un precio vigente.
+. *Configuración.* Nombre de la instalación, único en la cuenta; variables obligatorias del manifiesto; secretos autogenerados, solo por nombre, con la nota «se genera al desplegar». El administrador inicial es la persona que inició sesión: no se piden correo ni contraseña de administrador.
+. *Resumen y confirmación.* Producto, acción, modalidad, opciones y nombre. El total suma solo precios vigentes; sin precios, no hay cifra. Un solo botón para confirmar.
+
+Si el cliente elige Self Hosted, el asistente muestra el enlace a la página Prodaric OS y termina ahí.
+
+Diferencias por producto, en Financial:
+
+* *FMI* (`fmi`): con `action=acquire` solo salen Self Hosted y PaaS Cloud. Con `action=demo`, la demo es On demand en un espacio de demostración.
+* *Contabilidad* (`accounting`): el modo de libro (Network, Alone o Cifrado, xref:libros.adoc[]) es una elección distinta de la modalidad. Si el asistente lo pregunta, va en un paso propio.
+* *Contabilidad y Cumplimiento* (`accounting`, `compliance`): On demand y PaaS Cloud piden que el asistente declare dónde viven los datos (residencia, datos entre jurisdicciones) antes de confirmar. Si no lo declara, On demand no se ofrece para esos dos productos.
+* *Seguridad* (`security`): se adquiere sola, con las tres modalidades.
+
+[IMPORTANT]
+.Supuesto a confirmar: demo
+====
+`action=demo` ofrece solo On demand, sin costo, en un espacio de demostración. `action=acquire` ofrece las tres modalidades.
+====
+
+=== 4. Ejecución (API y workflow)
+
+Para On demand y PaaS Cloud, al confirmar:
+
+. La consola envía `POST /api/installations` con `product`, `action`, `mode`, `options`, `name` y `variables`.
+. La API (Hono, `functions/`, la construye `api-hono`) valida la sesión y el cuerpo contra el manifiesto, guarda la instalación en D1 a nombre del usuario y arranca el workflow `deploy` en `coderic-engine` con `POST /api/organization/workflows`. La API no recibe cifras del cliente.
+. El workflow (Cloudflare Workflows, lo construye `engine-workflows`) ejecuta cinco etapas. Cada una es un paso con estado `pending`, `running`, `done` o `failed`.
+
+[cols="1,3"]
+|===
+| Etapa | Qué hace
+
+| `create`
+| Crea la instalación: el espacio en la infraestructura compartida (On demand o demo) o la instancia dedicada (PaaS Cloud).
+
+| `configure`
+| Escribe las variables y genera los secretos. Los secretos se guardan cifrados en el entorno de Cloudflare, nunca en D1 en claro ni en el repositorio.
+
+| `build`
+| Construye o toma el artefacto que declara el manifiesto.
+
+| `release`
+| Ejecuta los scripts de arranque del manifiesto (migraciones, datos iniciales) y dimensiona los procesos.
+
+| `deploy`
+| Despliega y deja la dirección de la instalación.
+|===
+
+=== 5. Resultado (consola)
+
+La misma pantalla muestra el avance por pasos (PatternFly, `ProgressStepper`), leyendo `GET /api/installations/:id`. Al terminar, la instalación aparece en `/dashboard/` con su nombre, producto, modalidad, estado y dirección.
+
+Si una etapa falla, la pantalla marca esa etapa y muestra el mensaje `{ error, message }` de la API, sin secretos ni detalle interno.
+
+=== 6. Self Hosted: Prodaric OS
+
+Self Hosted envía a la página Prodaric OS de Business: `https://coderic.com/prodaric-os/` y `https://coderic.com/es/prodaric-os/`. La página presenta la distribución y, en su ancla `#install`, explica cómo instalar un producto o la suite en otras distribuciones Linux. El engine no entra en la infraestructura del cliente.
+
+La casa permite nombrar Prodaric solo en esa página y en el enlace de Self Hosted.
+
+[IMPORTANT]
+.Supuesto a confirmar: portal
+====
+La página vive en coderic.com porque Business ofrece software a organizaciones y Self Hosted es una forma de adquirir sus productos. coderic.dev no vende directo, Store vende hardware y Organization es la institución.
+====
+
+No lleva enlace de descarga ni comando de instalación hasta que la imagen o el paquete exista y responda.
+
+[#precios]
+== Precios
+
+Los costos se muestran solo si son reales. Los fija la dirección comercial de Business; desarrollo carga lo que esa dirección entrega.
+
+[IMPORTANT]
+.Supuesto a confirmar: dónde vive el dato
+====
+En D1 (`CORPORATE_DB`), tabla `prices`, con producto, modalidad, opción, plazo, moneda, monto en unidad menor y vigencia. No va en el manifiesto: el manifiesto es técnico y se versiona con el artefacto, y el precio es comercial y cambia sin desplegar. La API lo sirve en `GET /api/prices/:product`.
+====
+
+Ningún precio se escribe en la página Hugo, en el tema ni en el contenido. Este flujo no cobra: el medio de pago y la facturación son otra pieza.
+
+== Contratos
+
+=== API del portal (`coderic.com/functions`)
+
+Financial sigue el mismo contrato en `coderic.financial/functions`.
+
+[cols="2,3,3"]
+|===
+| Ruta | Éxito | Errores
+
+| `GET /api/manifests/:product`
+| `200 { data }` con el manifiesto sin secretos.
+| `404` producto sin manifiesto.
+
+| `GET /api/prices/:product`
+| `200 { data, meta }` con los precios vigentes.
+| `404` sin precios vigentes.
+
+| `POST /api/installations`
+| `201 { data: { id, status } }`
+| `401` sin sesión, `403` sin permiso, `404` producto sin manifiesto, `409` nombre repetido en la cuenta, `422` modalidad, opción o variable inválida, `self-hosted`, o demo con modalidad distinta de On demand.
+
+| `GET /api/installations`
+| `200 { data, meta }` solo las del usuario.
+| `401`
+
+| `GET /api/installations/:id`
+| `200 { data }` con `status` y `steps[]` (`key`, `status`, `message`).
+| `401`, `404` si no existe o es de otro usuario.
+|===
+
+[IMPORTANT]
+.Supuesto a confirmar: rutas y tabla
+====
+Los nombres `/api/manifests`, `/api/prices` y `/api/installations` son propuesta. La tabla `installations` vive en `CORPORATE_DB` con `id`, `subject` (sujeto OIDC), `product`, `action`, `mode`, `options`, `name`, `workflow_id`, `status`, `url` y `created_at`. Clave única (`subject`, `name`).
+====
+
+=== Workflow (`coderic-engine`)
+
+* `POST /api/organization/workflows` acepta `{ "workflow": "deploy", ... }` además de `publish`. Requiere Bearer. Rechaza `self-hosted`.
+* `GET /api/organization/workflows/:id` devuelve `id`, `status` y `steps[]` con las cinco etapas.
+* El workflow se declara solo en el `wrangler.toml` del engine. Ningún portal declara workflows.
+
+=== Manifiesto de despliegue
+
+Cada producto necesita un manifiesto para adquirirse y desplegarse. No lleva precios.
+
+[source,json]
+----
+{
+  "product": "crm",
+  "version": "<versión del artefacto>",
+  "artifact": { "image": "<referencia de la imagen>" },
+  "modes": ["on-demand", "self-hosted", "paas-cloud"],
+  "options": [{ "key": "region" }, { "key": "term" }],
+  "resources": [
+    { "kind": "web" },
+    { "kind": "database" },
+    { "kind": "storage" },
+    { "kind": "mail" }
+  ],
+  "variables": [
+    { "key": "ORGANIZATION_NAME", "description": "Nombre de la organización", "required": true }
+  ],
+  "secrets": ["SESSION_SECRET"],
+  "scripts": { "release": "<comando de migraciones y datos iniciales>" },
+  "selfHosted": { "packages": ["<paquete para Prodaric OS>", "<paquete para otras distribuciones>"] }
+}
+----
+
+Los valores entre `< >` muestran la forma. Ningún producto tiene hoy manifiesto ni artefacto.
+
+El manifiesto de FMI no declara `on-demand` en `modes`. El de Contabilidad declara además su modo de libro en un campo propio, separado de `modes`, con `network`, `alone` o `encrypted`.
+
+[IMPORTANT]
+.Supuesto a confirmar: dónde vive el manifiesto
+====
+En el repositorio de cada producto, junto a su código. Mientras el producto no tenga repositorio, el catálogo vive en `coderic.com` y la API lo sirve.
+====
+
+== Descargas
+
+El cliente de escritorio (Electron) abre la consola de Business con la sesión de `auth.coderic.org` y muestra las instalaciones On demand y PaaS Cloud de la cuenta. Se publica por sistema y arquitectura: Windows, macOS y Linux, en x86_64 y ARM64, con su suma de verificación.
+
+[IMPORTANT]
+.Supuesto a confirmar
+====
+El cliente vive en el repositorio `coderic.com`, junto a `dashboard-app`, y sus binarios se publican como versiones de ese repositorio.
+====
+
+Ningún enlace de descarga se publica antes de que el archivo exista y responda.
+
+== Contadores
+
+Despliegues recientes y cifras afines solo se publican si salen de un dato real servido por la API. Sin dato, no se muestran.
+
+== Indexación
+
+* Las modalidades viven en la misma URL del producto: no tienen URL propia ni entran al sitemap.
+* `/dashboard/` y `/dashboard/new` responden con `X-Robots-Tag: noindex` y no se bloquean en `robots.txt`.
+* Prodaric OS tiene una URL por lengua, con su canónica, su par de idiomas y su entrada en el sitemap. La instalación en otras distribuciones es el ancla `#install`, no una subpágina.
+
+== Incidencias
+
+* Página de producto: https://github.com/Coderic/coderic.com/issues/16[Recursos], https://github.com/Coderic/coderic.com/issues/17[Clientes], https://github.com/Coderic/coderic.com/issues/18[Cuidado], https://github.com/Coderic/coderic.com/issues/19[Aprendizaje], https://github.com/Coderic/coderic.com/issues/20[Contenidos], https://github.com/Coderic/coderic.com/issues/21[Personal].
+* Acción de producto en el tema: https://github.com/Coderic/hugo-theme-coderic/issues/7[hugo-theme-coderic#7].
+* Migas de pan del tema: https://github.com/Coderic/hugo-theme-coderic/issues/8[hugo-theme-coderic#8].
+* Asistente de adquisición y avance: https://github.com/Coderic/coderic.com/issues/22[coderic.com#22].
+* API de instalaciones: https://github.com/Coderic/coderic.com/issues/23[coderic.com#23].
+* Workflow `deploy`: https://github.com/Coderic/coderic-engine/issues/2[coderic-engine#2].
+* Manifiesto y artefacto por producto: https://github.com/Coderic/coderic.com/issues/24[coderic.com#24].
+* Cliente de escritorio: https://github.com/Coderic/coderic.com/issues/25[coderic.com#25].
+* Descargas por sistema y arquitectura: https://github.com/Coderic/coderic.com/issues/26[coderic.com#26].
+* Fuente de precios: https://github.com/Coderic/coderic.com/issues/27[coderic.com#27].
+* Página Prodaric OS: https://github.com/Coderic/coderic.com/issues/28[coderic.com#28].
+* Página Suministro: https://github.com/Coderic/coderic.com/issues/29[coderic.com#29].
+* Páginas de producto de Financial: https://github.com/Coderic/coderic.financial/issues/3[Banca], https://github.com/Coderic/coderic.financial/issues/4[Contabilidad], https://github.com/Coderic/coderic.financial/issues/5[Facturación], https://github.com/Coderic/coderic.financial/issues/6[Riesgos], https://github.com/Coderic/coderic.financial/issues/7[FMI], https://github.com/Coderic/coderic.financial/issues/8[Cumplimiento], https://github.com/Coderic/coderic.financial/issues/9[Seguridad]; portada: https://github.com/Coderic/coderic.financial/issues/10[coderic.financial#10]; subpáginas: https://github.com/Coderic/coderic.financial/issues/11[coderic.financial#11].
+* Servicio Cloud de factura electrónica (página `/e-invoicing/`, no publicada hasta que firme y calcule el CUFE): https://github.com/Coderic/coderic.financial/issues/12[coderic.financial#12]. Detalle en xref:facturacion-electronica.adoc[].
+* Indexación: https://github.com/Coderic/coderic.com/issues/14[coderic.com#14] (`/dashboard/`), https://github.com/Coderic/coderic.com/issues/15[coderic.com#15] (Prodaric OS) y https://github.com/Coderic/coderic.financial/issues/2[coderic.financial#2].
+* Rumbo y decisiones de la suite: https://github.com/Coderic/Coderic/issues/37[Coderic/Coderic#37].

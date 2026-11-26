@@ -1,0 +1,180 @@
+= Catálogo y responsabilidades
+:description: Productos de Business y Financial, lo que guarda cada uno, con qué se conecta y de dónde sale su código.
+
+El catálogo tiene catorce productos: siete en Business y siete en Financial. El nombre corto es el del menú; el nombre completo es el `h1` de la página del producto. La clave es el `product` del asistente y del manifiesto (xref:despliegue.adoc[]).
+
+Lo que guarda cada producto sale de su página, tal como la definen sus incidencias. Si un producto no está en esta lista, no guarda esa cosa.
+
+== Business
+
+Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es/<clave>/` (español).
+
+[cols="1,1,2,3,1"]
+|===
+| Menú | Clave | Nombre completo | Guarda | Incidencia
+
+| Clientes
+| `crm`
+| Gestión de Relaciones con el Cliente
+| Quién es el cliente, qué quedó acordado y la conversación que sigue.
+| https://github.com/Coderic/coderic.com/issues/17[coderic.com#17]
+
+| Recursos
+| `erp`
+| Planificación de Recursos Empresariales
+| Los materiales y el inventario, la producción y las compras, y los pedidos.
+| https://github.com/Coderic/coderic.com/issues/16[coderic.com#16]
+
+| Personal
+| `hrm`
+| Gestión de Recursos Humanos
+| El horario, el salario, la protección social, y la asistencia, las faltas y los permisos.
+| https://github.com/Coderic/coderic.com/issues/21[coderic.com#21]
+
+| Cuidado
+| `ccr`
+| Registro de Continuidad de la Atención
+| Qué cuidado se dio, qué continúa y quién lo continúa.
+| https://github.com/Coderic/coderic.com/issues/18[coderic.com#18]
+
+| Aprendizaje
+| `lcm`
+| Gestión de Contenidos de Aprendizaje
+| El curso, quién lo sigue y el camino de estudio.
+| https://github.com/Coderic/coderic.com/issues/19[coderic.com#19]
+
+| Contenidos
+| `cms`
+| Sistema de Gestión de Contenidos
+| Qué publica la organización, qué quedó guardado y la página que sigue.
+| https://github.com/Coderic/coderic.com/issues/20[coderic.com#20]
+
+| Suministro
+| `scm`
+| Gestión de la Cadena de Suministro
+| Los proveedores y lo que entregan, los almacenes y la ubicación de cada artículo, la logística y los envíos, y el seguimiento de cada activo.
+| https://github.com/Coderic/coderic.com/issues/29[coderic.com#29]
+|===
+
+Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management), CMS (Content Management System) y SCM (Supply Chain Management).
+
+== Financial
+
+Portal `https://financial.coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es/<clave>/` (español).
+
+[cols="1,1,2,3,1"]
+|===
+| Menú | Clave | Nombre completo | Guarda | Incidencia
+
+| Banca
+| `banking`
+| Banca como software
+| El gateway del módulo bancario, los endpoints de operación, la autenticación de cada operación y los mensajes ISO 20022 de gestión de cuentas y de efectivo.
+| https://github.com/Coderic/coderic.financial/issues/3[coderic.financial#3]
+
+| Contabilidad
+| `accounting`
+| Administración contable
+| Cada asiento en partida doble, corregido con asiento de reversa; el libro en uno de tres modos (xref:libros.adoc[]); los estados financieros, el balance de comprobación y los saldos; el registro de auditoría. Es dueña de la cartera.
+| https://github.com/Coderic/coderic.financial/issues/4[coderic.financial#4]
+
+| Facturación
+| `invoicing`
+| Facturación
+| La factura comercial y su validación; el cliente, el importe y el impuesto de cada factura.
+| https://github.com/Coderic/coderic.financial/issues/5[coderic.financial#5]
+
+| Riesgos
+| `risks`
+| Gestión de riesgos
+| El capital, la liquidez y el colateral; los incidentes y el riesgo operacional; los límites, sus excepciones y quién los aprobó; el reporting al supervisor.
+| https://github.com/Coderic/coderic.financial/issues/6[coderic.financial#6]
+
+| FMI
+| `fmi`
+| Infraestructura de mercados financieros
+| Mensajería alineada a ISO 20022; federación entre instituciones, cliente-servidor y servidor-servidor; canal TLS 1.3 y mTLS entre servidores; la firma de cada mensaje, verificable con claves publicadas en DNS.
+| https://github.com/Coderic/coderic.financial/issues/7[coderic.financial#7]
+
+| Cumplimiento
+| `compliance`
+| Gestión del cumplimiento
+| La debida diligencia de cada cliente; la revisión contra listas de sanciones; los casos y sus escalamientos; la evidencia lista para el examen.
+| https://github.com/Coderic/coderic.financial/issues/8[coderic.financial#8]
+
+| Seguridad
+| `security`
+| Seguridad financiera
+| Quién puede abrir un libro, una factura o un informe; quien contabiliza no es quien aprueba; el estado anterior de cada registro; quién cambió un asiento y cuándo.
+| https://github.com/Coderic/coderic.financial/issues/9[coderic.financial#9]
+|===
+
+La portada de Financial (https://github.com/Coderic/coderic.financial/issues/10[coderic.financial#10]) no escribe texto nuevo sobre los productos: cada tarjeta lleva el nombre completo y una línea de lo que guarda. «Blockchain» sale una sola vez por idioma, y siempre como el modo Network de Contabilidad.
+
+La factura electrónica ante las autoridades no es un producto del catálogo: es un servicio Cloud de Coderic Financial (xref:facturacion-electronica.adoc[]).
+
+== Lo que no guarda cada producto
+
+[cols="1,3"]
+|===
+| Producto | No guarda
+
+| Recursos
+| La logística y los envíos (Suministro), la facturación (Facturación) ni la contabilidad (Contabilidad). Recursos se conecta con Suministro, Facturación y Contabilidad.
+
+| Suministro
+| El maestro de artículos y sus precios (Recursos). Suministro se conecta con Recursos.
+
+| Facturación
+| Los asientos ni la cartera (Contabilidad). No localiza, no firma y no transmite a ninguna autoridad (servicio Cloud de factura electrónica).
+
+| Seguridad
+| La evidencia de cumplimiento (Cumplimiento). Seguridad se conecta con Cumplimiento. No firma ante la autoridad.
+
+| Riesgos, FMI y Cumplimiento
+| No emiten documentos comerciales. Miden, transportan o archivan los de otros.
+|===
+
+Las conexiones a nivel de documento, con su emisor y su consumidor, están en xref:intercambio.adoc#documentos[Documentos y dueños].
+
+== Formas de adquirir por producto
+
+Todos los productos se adquieren On demand, Self Hosted o PaaS Cloud (xref:despliegue.adoc[]), con dos diferencias:
+
+* *FMI* no se ofrece On demand. Con `action=acquire` solo salen Self Hosted y PaaS Cloud. La demo sí es On demand, en un espacio de demostración. La página describe el producto, no un servicio activo.
+* *Seguridad* se adquiere sola, con las tres formas y su propio manifiesto.
+
+El modo de libro de Contabilidad (Network, Alone o Cifrado) no es una forma de adquirirla. Va en un campo y en un paso propios.
+
+[#fuentes]
+== Fuentes de código
+
+Ningún producto tiene hoy artefacto publicado ni paquete Self Hosted. Lo que existe es esto:
+
+[cols="1,3"]
+|===
+| Producto | Fuente
+
+| Clientes, Recursos, Personal, Cuidado, Aprendizaje, Contenidos y Suministro
+| No hay repositorio de producto.
+
+| Banca
+| `Coderic/org.coderic.bank.gateway`, `.endpoint` y `.auth`, y `Coderic/org.coderic.iso20022.messages` (Java).
+
+| Contabilidad
+| `Prodaric/accounting` (PostgreSQL: libro diario inmutable, vistas y funciones) y `Prodaric/prodaric-accounting-prototype` (interfaz con datos de ejemplo).
+
+| Facturación
+| `Coderic/Billing`, `Coderic/facturacion` (misma descripción y mismo árbol), `Prodaric/ubl-validator`, `Coderic/org.coderic.dian.gateway` y `Coderic/org.coderic.ubl.ws`.
+
+| FMI
+| `Prodaric/prodaric-fmi-plan`, `Prodaric/prodaric-fmi-server` (Ada) y `Prodaric/prodaric-fmi-client` (C++). El servidor no expone red.
+
+| Riesgos, Cumplimiento y Seguridad
+| No hay repositorio de producto.
+|===
+
+== Diferencias abiertas entre páginas y decisiones
+
+* La página de Recursos guarda «los materiales y el inventario», y la de Suministro «los almacenes y la ubicación de cada artículo». Quién guarda el inventario lo decide producción (xref:decisiones.adoc[]).
+* La página del servicio de factura electrónica (coderic.financial#12) no se publica hasta que el servicio firme y calcule el CUFE (xref:facturacion-electronica.adoc[]).

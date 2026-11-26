@@ -1,0 +1,321 @@
+= Intercambio UBL
+:description: UBL como contrato de intercambio de la suite: núcleo UBL 2.5, perfiles de localización, dueño de cada documento y flujo de pedido a asiento.
+
+UBL (Universal Business Language, OASIS) es el contrato de intercambio de la suite. Cubre los documentos comerciales que cruzan la frontera de una organización: catálogo, cotización, pedido, despacho, recepción, factura, notas, estado de cuenta y aviso de pago. UBL no dice cómo se guarda un asiento ni cómo se paga: para el pago remite a ISO 20022 (UBL 2.5, §2.2.15).
+
+== Núcleo y perfiles
+
+La suite usa como modelo la última versión de UBL, la *2.5* (OASIS Standard del 12 de agosto de 2026, 101 tipos de documento, retrocompatible con todas las 2.x). Cada país, cada autoridad y cada aplicación es un perfil o extensión de localización sobre ese núcleo, no el modelo.
+
+....
+                Núcleo: modelo UBL 2.5 de la suite
+                               |
+        +----------------------+-----------------------+
+        |                                              |
+ Perfiles de país y autoridad               Perfiles de aplicación o red
+ (los aplica el servicio Cloud              (los aplica quien entrega
+  de factura electrónica)                    por esa red)
+        |                                              |
+  +-----+---------------+                     +--------+---------+
+  |                     |                     |                  |
+ DIAN (UBL 2.1)   EN 16931:2026 (UBL 2.5)   PEPPOL BIS 3     Perfil interno
+                                            (UBL 2.1)        de la suite
+....
+
+* *El núcleo* es el modelo UBL 2.5 completo. Los productos emiten y consumen en el núcleo y no conocen a ninguna autoridad.
+* *Un perfil* es una proyección del núcleo para un destino: la versión que declara (`cbc:UBLVersionID`), los elementos que admite, sus listas de códigos, su `CustomizationID` y `ProfileID`, sus extensiones (`ext:UBLExtensions`), su firma y sus reglas Schematron. Como UBL 2.x es retrocompatible, proyectar 2.5 a 2.1 es restringir el documento, no reescribirlo.
+* Agregar un país es agregar un perfil. No cambia el modelo ni los productos.
+
+[cols="1,1,3"]
+|===
+| Perfil | Base UBL | Qué añade
+
+| DIAN, Anexo Técnico 1.9 de factura electrónica de venta (Anexo T5.1, Resolución 000227 de 2025)
+| 2.1
+| Invoice, CreditNote, DebitNote, ApplicationResponse (eventos) y AttachedDocument. Extensión `sts:DianExtensions`. CUFE y CUDE con SHA-384. Firma XAdES-EPES con la política de la DIAN. NIT en `CompanyID@schemeName="31"` y dígito de verificación en `@schemeID`.
+
+| DIAN, RADIAN (Anexo T5.5)
+| 2.1
+| La factura como título valor: eventos 035 y siguientes como ApplicationResponse firmados.
+
+| EN 16931-1:2026 con CEN/TS 16931-3-2:2026
+| 2.5
+| Modelo semántico europeo de la factura.
+
+| PEPPOL BIS Billing 3.0
+| 2.1
+| `CustomizationID` de PEPPOL, Schematron PEPPOL y EN 16931, listas EAS e ICD (ISO 6523).
+
+| PEPPOL BIS v3, pedidos y logística
+| 2.1
+| Order, OrderResponse, OrderChange, OrderCancellation, Catalogue y DespatchAdvice.
+|===
+
+La nómina electrónica de la DIAN (Anexo T5.4) *no es UBL*: tiene esquema propio y solo toma `ext:UBLExtensions` para la firma.
+
+== Reglas del intercambio
+
+* *Un documento, un dueño.* Solo el producto dueño emite y corrige su documento. Los demás reaccionan al evento que lo anuncia. Ningún producto escribe en los datos de otro.
+* *Mismo vocabulario.* Entre productos, el contrato es el vocabulario UBL (`cbc:` y `cac:`), no un modelo propio de cada producto. La misma `cac:Party` describe al cliente en la cotización, el pedido, el despacho y la factura.
+* *Referencias, no copias.* Un evento entre productos lleva el documento UBL o una referencia a él (`cbc:ID`, `cbc:UUID`, la huella y el tipo), nunca una copia reinterpretada. La cadena se enlaza con `cac:OrderReference`, `cac:DespatchDocumentReference` y `cac:BillingReference`.
+* *Corrección.* Una factura firmada no se edita: se corrige con CreditNote o DebitNote. En UBL 2.5 la DebitNote la emite el proveedor para aumentar el importe de una factura.
+* *Venta y compra.* Venta significa que la organización es proveedora (Supplier); compra, que es cliente (Customer). Los dos sentidos usan el mismo documento UBL; cambian las partes y la dirección.
+* *XML y JSON.* XML es el registro de verdad de todo documento firmado o enviado a un tercero, y se guarda tal cual. JSON sirve como representación de trabajo entre productos y en la consola, con la forma _legacy-based_ de la nota de OASIS para UBL 2.3, que vuelve a XML sin pérdida. Esa nota no es normativa y no hay nota JSON para UBL 2.4 ni 2.5. Ninguna firma se calcula sobre JSON.
+
+[#documentos]
+== Documentos y dueños
+
+[cols="2,1,2,3"]
+|===
+| Documento UBL | Lado | Emite | Consume
+
+| Catalogue y sus actualizaciones
+| venta
+| Recursos (maestro de artículos y precios)
+| Clientes, para cotizar; tercero
+
+| RequestForQuotation, CatalogueRequest
+| compra
+| Recursos (compras)
+| tercero
+
+| Quotation
+| venta
+| Clientes
+| Recursos (reserva y plan); tercero
+
+| Tender y documentos del licitante
+| venta
+| Clientes
+| Cumplimiento (evidencia); Banca (garantía)
+
+| GuaranteeCertificate
+| venta
+| Banca
+| Clientes; Riesgos
+
+| Order
+| compra
+| Recursos (compras)
+| Suministro (recepción esperada); tercero
+
+| Order recibido
+| venta
+| tercero
+| Recursos (pedidos); Clientes (actividad); Riesgos (cupo)
+
+| OrderResponse, OrderChange, OrderCancellation
+| ambos
+| Recursos
+| Suministro; tercero
+
+| Forecast y planificación
+| ambos
+| Suministro (reposición)
+| Recursos (plan de producción y compras)
+
+| InventoryReport, ProductActivity
+| compra
+| Suministro o Recursos, según la decisión de inventario
+| tercero
+
+| DespatchAdvice
+| venta
+| Suministro
+| Recursos (cierra líneas del pedido); Facturación (factura por despacho); tercero
+
+| DeliveryNote
+| venta
+| Suministro
+| Facturación; Clientes
+
+| ReceiptAdvice
+| compra
+| Suministro
+| Recursos (recepción contra la orden); Facturación (cotejo); Contabilidad (provisión)
+
+| Documentos de transporte como usuario (ForwardingInstructions, PackingList)
+| ambos
+| Suministro
+| transportador
+
+| InstructionForReturns
+| ambos
+| Suministro
+| Facturación (nota crédito); Recursos
+
+| *Invoice*
+| venta
+| Facturación, en el núcleo UBL 2.5
+| Servicio Cloud de factura electrónica; Contabilidad (cuentas por cobrar); Banca (cobro esperado); Riesgos; Cumplimiento; tercero
+
+| Invoice recibida
+| compra
+| tercero
+| Facturación (recepción y cotejo); Contabilidad (cuentas por pagar); Banca (pago programado)
+
+| CreditNote, DebitNote
+| venta
+| Facturación
+| Contabilidad; Banca; Suministro, si hay devolución física
+
+| SelfBilledInvoice, SelfBilledCreditNote
+| compra
+| Facturación
+| Contabilidad; Banca; tercero
+
+| PurchaseReceipt (venta en caja)
+| venta
+| Facturación
+| Contabilidad; Banca
+
+| WorkReport
+| venta
+| Recursos, con horas de Personal
+| Facturación (factura de servicios); tercero
+
+| Statement, Reminder
+| venta
+| Contabilidad (cartera)
+| tercero; Clientes
+
+| RemittanceAdvice
+| compra
+| Banca, junto a la iniciación de pago ISO 20022
+| tercero; Contabilidad
+
+| RemittanceAdvice recibido
+| venta
+| tercero
+| Banca (abono), y de ahí Contabilidad (aplicación del pago)
+
+| ApplicationResponse
+| ambos
+| el producto que recibió el documento
+| el emisor del documento
+
+| ApplicationResponse de la autoridad, eventos 030 a 034, RADIAN y AttachedDocument
+| ambos
+| Servicio Cloud de factura electrónica
+| Facturación (estado); Contabilidad; autoridad; adquiriente
+
+| DocumentStatus, DocumentStatusRequest
+| ambos
+| `coderic-engine` encamina; responde el producto dueño
+| tercero
+
+| BusinessCard, DigitalCapability, BusinessInformation, DigitalAgreement
+| organización
+| `coderic-engine` (directorio de la organización)
+| todos los productos; terceros
+|===
+
+=== Productos fuera de UBL
+
+* *Personal*: la nómina electrónica tiene esquema propio. Su enlace con la suite es contable (asiento de nómina) y bancario (pago por ISO 20022). Solo toca UBL al aportar horas a un WorkReport.
+* *Cuidado, Aprendizaje y Contenidos*: tienen estándares de su dominio, no comerciales. Contenidos puede publicar un Catalogue que recibe de Recursos, pero no lo emite.
+* *Riesgos, FMI, Cumplimiento y Seguridad*: no emiten documentos UBL. Miden, transportan o archivan los de otros. Seguridad define quién puede ordenar una emisión.
+
+== Flujo pedido → despacho → factura → pago → asiento
+
+Lado venta, de punta a punta, con la DIAN como autoridad. `==>` es un documento UBL que viaja; `-->` es un evento o un paso que orquesta `coderic-engine`.
+
+....
+ 1  Clientes            ==> cliente externo       Quotation
+ 2  cliente externo     ==> Recursos              Order
+ 3  Recursos            ==> cliente externo       OrderResponse
+ 4  Recursos            --> Suministro            pedido aceptado
+ 5  Suministro          ==> cliente externo       DespatchAdvice
+ 6  Suministro          --> coderic-engine        despacho emitido
+ 7  coderic-engine      --> Facturación           construir Invoice UBL 2.5 desde el despacho
+ 8  coderic-engine      --> Servicio Cloud FE     localizar, firmar y transmitir
+ 9  Servicio Cloud FE   --> Servicio Cloud FE     perfil DIAN UBL 2.1, CUFE y XAdES-EPES
+10  Servicio Cloud FE   ==> DIAN                  Invoice firmada
+11  DIAN                ==> Servicio Cloud FE     ApplicationResponse de validación
+12  Servicio Cloud FE   ==> cliente externo       AttachedDocument
+13  Servicio Cloud FE   --> coderic-engine        estado y huella del XML firmado
+14  coderic-engine      --> Facturación           estado de la factura
+15  coderic-engine      --> Contabilidad          asentar en cartera con huella y CUFE
+16  coderic-engine      --> Banca                 cobro esperado
+17  cliente externo     ==> Servicio Cloud FE     ApplicationResponse 030, 032 y 033
+18  cliente externo     ==> Banca                 pago ISO 20022 y RemittanceAdvice
+19  Banca               --> coderic-engine        abono identificado
+20  coderic-engine      --> Contabilidad          aplicar el pago contra la factura
+21  Contabilidad        ==> cliente externo       Statement
+....
+
+Servicio Cloud FE es el servicio Cloud de factura electrónica (xref:facturacion-electronica.adoc[]). Paso a paso:
+
+. Clientes envía la cotización.
+. El cliente externo envía el pedido a Recursos.
+. Recursos responde el pedido.
+. Recursos anuncia el pedido aceptado; Suministro prepara el despacho.
+. Suministro envía el aviso de despacho.
+. Suministro anuncia el despacho al engine.
+. El engine pide a Facturación construir la factura en el núcleo UBL 2.5 desde el despacho.
+. El engine entrega la factura al servicio Cloud de factura electrónica.
+. El servicio la proyecta al perfil DIAN (UBL 2.1), calcula el CUFE y la firma en XAdES-EPES.
+. El servicio transmite la factura firmada.
+. La DIAN responde con su validación.
+. El servicio entrega al adquiriente el AttachedDocument con la factura y la validación.
+. El servicio devuelve al engine el estado y la huella del XML firmado.
+. El engine actualiza el estado en Facturación.
+. El engine pide a Contabilidad asentar la factura en la cartera, con la huella y el CUFE.
+. El engine pide a Banca registrar el cobro esperado.
+. El adquiriente envía sus eventos: acuse, recibo del bien o servicio y aceptación.
+. El cliente paga por ISO 20022 y envía el aviso de pago.
+. Banca identifica el abono.
+. El engine pide a Contabilidad aplicar el pago contra la factura.
+. Contabilidad envía el estado de cuenta.
+
+== Identificadores comunes
+
+[cols="1,2,3"]
+|===
+| Entidad | Dónde vive en UBL | Regla
+
+| Organización
+| `cac:Party/cbc:EndpointID`, `cac:PartyIdentification/cbc:ID`
+| El sujeto OIDC de `auth.coderic.org` más el identificador tributario. El directorio vive en `coderic-engine`.
+
+| Contraparte
+| `cac:PartyTaxScheme/cbc:CompanyID`, `cac:PartyLegalEntity`
+| Un solo registro de partes por organización, en el engine. El núcleo guarda el tipo y el número de identificación por separado; el perfil DIAN los proyecta a su convención.
+
+| Artículo
+| `cac:Item/cac:SellersItemIdentification`, `cac:StandardItemIdentification`, `cac:CommodityClassification`
+| Recursos es dueño del maestro de artículos. Ningún otro producto crea artículos. Ubicación y lote dependen de la decisión de inventario.
+
+| Documento
+| `cbc:ID`, `cbc:UUID` y las referencias `cac:*Reference`
+| El CUFE o el CUDE va en `cbc:UUID`.
+
+| Listas de códigos
+| genericode de UBL 2.5 y validación en dos fases
+| Un solo paquete de listas compartido, con `@prodaric/ubl-validator`: UNCL1001, UNCL4461, UNCL5305, UNCL5189, UNCL7161, UN/ECE Rec. 20, ISO 4217, ISO 3166-1, ISO 6523 y EAS, más las tablas de la DIAN en su perfil.
+|===
+
+== Procesos UBL sin producto
+
+* Licitación del lado del comprador (CallForTenders, ContractNotice, adjudicación, TenderContract).
+* Aduana y origen (declaraciones, CertificateOfOrigin, GoodsItemPassport): caben en Suministro, pero su página no lo dice.
+* Lado transportador (TransportExecutionPlan como proveedor, Waybill, FreightInvoice emitida).
+* Iniciación de pago: RemittanceAdvice necesita ISO 20022 `pain` y `camt.054`. Banca declara hoy `acmt` y `camt`.
+* Make y Return: UBL no define documentos para esos procesos.
+
+== Estado
+
+* `Coderic/Billing` emite Quotation, Order, DespatchAdvice, Invoice y CreditNote en UBL 2.1, con un perfil propio, `urn:coderic:billing:ubl:2.1`. Ese perfil puede seguir como perfil interno; hacia la DIAN no sirve, porque no tiene CUFE, resolución, `sts:DianExtensions` ni la convención NIT y dígito de verificación de la DIAN.
+* `Prodaric/ubl-validator` está en `2.1.0-alpha.2`: valida XSD OASIS y el modelo JSON de UBL 2.1 (65 tipos). El Schematron es mínimo, el XSD de la extensión DIAN y las listas de códigos están pendientes, y CUFE y XAdES son parciales.
+* `Prodaric/accounting` no tiene una función que reciba un documento UBL.
+* `coderic-engine` no tiene nada de UBL.
+* Ningún producto emite hoy en el núcleo UBL 2.5.
+
+== Fuentes
+
+* UBL 2.5, OASIS Standard: https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.html
+* UBL 2.1, la versión de la DIAN: https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html
+* UBL 2.3 JSON Alternative Representation: https://docs.oasis-open.org/ubl/UBL-2.3-JSON/v1.0/UBL-2.3-JSON-v1.0.html
+* PEPPOL BIS Billing 3.0: https://docs.peppol.eu/poacc/billing/3.0/
+* DIAN, normatividad de facturación electrónica: https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/normatividad/
+* DIAN, documentación técnica RADIAN: https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/documentacion-tecnica-radian/

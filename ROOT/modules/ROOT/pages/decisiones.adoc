@@ -1,0 +1,83 @@
+= Decisiones abiertas
+:description: Preguntas abiertas de la suite Prodaric: inventario, asistente, precios, Prodaric OS y piezas que aún no tienen dueño.
+
+Esta página recoge lo que la casa aún no ha cerrado. Lo ya decidido vive en las otras páginas de Construcción. Nada de lo abierto se construye como si estuviera cerrado.
+
+== Inventario
+
+¿Quién guarda las existencias? Recursos conserva siempre el maestro de artículos y el Catalogue (xref:catalogo.adoc[], xref:intercambio.adoc[]).
+
+[cols="1,2,2"]
+|===
+| | Opción A: existencias en Recursos | Opción B: existencias en Suministro
+
+| Recursos guarda
+| Maestro, existencias por almacén, valoración (costo), producción y compras
+| Maestro, valoración (costo), plan de producción y compras
+
+| Suministro guarda
+| Transporte, entrega y seguimiento. El almacén es el punto de despacho o recepción
+| Almacenes, existencias, ubicación, lotes y series, reposición, transporte y entrega
+
+| DespatchAdvice y ReceiptAdvice
+| Los emite Suministro y pide a Recursos el movimiento de existencias
+| Los emite Suministro y el movimiento ocurre en el mismo producto
+
+| InventoryReport, ProductActivity y reposición
+| Los emite Recursos
+| Los emite Suministro; Recursos consume para su plan
+
+| Páginas a corregir
+| Suministro deja de guardar «almacenes y ubicación de cada artículo»
+| Recursos pasa de «materiales e inventario» a «maestro de artículos»
+|===
+
+Hasta que se cierre, las páginas de Recursos (coderic.com#16) y Suministro (coderic.com#29) mantienen el texto marcado como dependiente de esta respuesta.
+
+== Asistente de adquisición
+
+Documentado en xref:despliegue.adoc[]. No está construido.
+
+* Ruta del asistente: ¿`/dashboard/new?product=…&action=acquire|demo`?
+* ¿La demo es On demand sin costo, en un espacio de demostración?
+* ¿`GET /api/prices` es público o exige sesión?
+* Al confirmar «Adquirir» sin medio de pago: este flujo no cobra; la facturación del cobro es otra pieza.
+
+== Precios
+
+Los precios no van en el manifiesto ni en la página Hugo. Supuesto: viven en D1 (`CORPORATE_DB`, tabla `prices`), los fija la dirección comercial de Business y la API los sirve en `GET /api/prices/:product`. Hoy no hay tabla ni cifras. Sin precio vigente, el asistente no muestra monto (xref:despliegue.adoc#precios[Precios]; coderic.com#27).
+
+== Prodaric OS
+
+Self Hosted envía a la página Prodaric OS. Supuestos abiertos:
+
+* ¿La página vive en `coderic.com` (`/prodaric-os/` y `/es/prodaric-os/`)?
+* ¿La instalación en otras distribuciones Linux es el ancla `#install`?
+* ¿Una instalación Self Hosted hecha con Prodaric OS aparece en `/dashboard/` o en el cliente de escritorio?
+* El texto de la página lo entrega marketing en coderic.com#28 antes de implementarla.
+* `Coderic/CodericOS` describe la distribución y declara que aún no tiene versión publicada. `https://coderic.com/prodaric-os/` responde 404.
+
+== Piezas sin dueño cerrado
+
+* *Partición de `Coderic/Billing`.* ¿Se divide según la suite (cotización → Clientes, pedido → Recursos, despacho → Suministro, plugin DIAN → servicio Cloud), o Facturación conserva temporalmente esas piezas?
+* *Base del servicio Cloud de factura electrónica.* ¿Plugin TypeScript de Billing o `org.coderic.dian.gateway` en Java? ¿El repositorio duplicado `facturacion`? ¿Página propia en Financial (`/e-invoicing/`, coderic.financial#12) solo cuando firme, calcule el CUFE y la autoridad acepte una presentación en habilitación?
+* *Certificado de firma.* ¿Lo sube la organización al servicio o lo custodia Coderic en su nombre?
+* *Self Hosted y la autoridad.* Una instalación propia de Facturación, ¿usa el servicio Cloud para presentar ante la autoridad o lleva un perfil local?
+* *Red de intercambio.* ¿Los documentos UBL entre organizaciones de la suite viajan por FMI, por un punto de acceso PEPPOL o por los dos?
+* *Modo Network y UBL.* ¿El libro compartido registra la huella de cada factura aceptada entre las dos partes (xref:libros.adoc[])?
+* *Dueño del pedido de venta.* ¿Lo gestiona Recursos o Clientes?
+* *Licitación del comprador, aduana y lado transportador.* Procesos UBL sin producto (xref:intercambio.adoc[]).
+* *Documento soporte (DIAN T5.3) y documento equivalente electrónico (T5.2).* ¿Entran en el alcance del servicio Cloud?
+* *Licencia BSL de immudb.* Se revisa antes de distribuir Alone como Self Hosted (xref:libros.adoc[]).
+* *Nombrar immudb en la página de Contabilidad.* Hoy dice «base de datos inmutable».
+
+== Ya cerrado (referencia)
+
+No se reabre aquí. El detalle está en cada página.
+
+* Suite integrada y responsabilidad única → xref:suite.adoc[]
+* Catálogo Business y Financial → xref:catalogo.adoc[]
+* Modos de libro distintos de las formas de adquirir → xref:libros.adoc[]
+* Núcleo UBL 2.5, perfiles DIAN / PEPPOL / EN 16931, un documento un dueño → xref:intercambio.adoc[]
+* Factura electrónica = servicio Cloud de Financial, no del producto Facturación → xref:facturacion-electronica.adoc[]
+* On demand, Self Hosted (Prodaric OS), PaaS; botones → asistente; OIDC en `auth.coderic.org`; workflows en `coderic-engine` → xref:despliegue.adoc[]
