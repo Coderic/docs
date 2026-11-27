@@ -49,13 +49,11 @@ Los precios no van en el manifiesto ni en la página Hugo. Supuesto: viven en D1
 
 == Prodaric OS
 
-Self Hosted envía a la página Prodaric OS. Supuestos abiertos:
+Self Hosted envía a la página Prodaric OS. La página vive en `coderic.com` (`/prodaric-os/` y `/es/prodaric-os/`, ancla `#install`); está en el árbol local tras coderic.com#28 (sin commit de publicación aún). `Coderic/CodericOS` describe la distribución y declara que aún no tiene versión publicada.
 
-* ¿La página vive en `coderic.com` (`/prodaric-os/` y `/es/prodaric-os/`)?
-* ¿La instalación en otras distribuciones Linux es el ancla `#install`?
+Supuestos que siguen abiertos:
+
 * ¿Una instalación Self Hosted hecha con Prodaric OS aparece en `/dashboard/` o en el cliente de escritorio?
-* El texto de la página lo entrega marketing en coderic.com#28 antes de implementarla.
-* `Coderic/CodericOS` describe la distribución y declara que aún no tiene versión publicada. `https://coderic.com/prodaric-os/` responde 404.
 
 == Piezas sin dueño cerrado
 

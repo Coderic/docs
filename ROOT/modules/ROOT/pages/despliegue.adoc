@@ -10,7 +10,7 @@ Esta página describe lo que la casa tiene que construir para que un producto de
 * No hay `Dockerfile`, `docker-compose`, plantillas de AWS ni Terraform en el meta-repositorio.
 * No hay un repositorio con el código instalable de Clientes, Recursos, Personal, Cuidado, Aprendizaje, Contenidos o Suministro. Los productos de Financial tienen fuentes parciales, sin artefacto (xref:catalogo.adoc#fuentes[Fuentes de código]).
 * No hay tabla de precios de los productos.
-* No hay página de Prodaric OS en ningún portal: `https://coderic.com/prodaric-os/` responde 404. `Coderic/CodericOS` describe la distribución y declara que aún no tiene versión publicada.
+* La página Prodaric OS de Business (`/prodaric-os/` y `/es/prodaric-os/`, ancla `#install`) está implementada en el árbol local de `coderic.com` (incidencia #28); la publicación en producción la evalúa la Ingeniero. `Coderic/CodericOS` describe la distribución y declara que aún no tiene versión publicada.
 * `https://coderic.com/dashboard/` responde. La consola (`dashboard-app`, React, Vite y PatternFly) inicia sesión con OIDC en `auth.coderic.org` (cliente corporate). Sus rutas `/crm`, `/erp`, `/hrm`, `/ccr`, `/lcm` y `/cms` muestran hoy un marcador vacío. Una ruta desconocida vuelve a la portada de la consola. `https://financial.coderic.com/dashboard/` también responde, con su propia consola (`coderic.financial/dashboard-app`, cliente corporate).
 * La API del portal (`functions/api`, Hono) tiene autenticación y el binding D1 `CORPORATE_DB`, compartido por los portales corporate. No hay migraciones.
 * `coderic-engine` solo tiene el workflow `publish` detrás de `POST /api/organization/workflows`.
