@@ -8,6 +8,7 @@ La suite Prodaric reúne los productos que Business y Financial ofrecen a una or
 Cada producto guarda lo suyo y se conecta con los demás. Un producto no describe, no guarda y no reimplementa lo que guarda otro.
 
 * La logística y los envíos son de Suministro (SCM), no de Recursos (ERP). Recursos se conecta con Suministro.
+* Facturación es un producto de Business, al mismo nivel que Clientes y Recursos. No vive dentro de CRM ni de ERP. Financial no contiene lógica de facturación comercial (https://github.com/Coderic/Coderic/issues/41[Coderic#41]).
 * Contabilidad no es parte de Facturación. Facturación emite la factura; Contabilidad la asienta.
 * La cartera, es decir, las cuentas por cobrar y por pagar, es de Contabilidad. Contabilidad emite el estado de cuenta y el recordatorio de pago.
 * La factura electrónica ante las autoridades tributarias no es del producto Facturación: es un servicio Cloud de Coderic Financial (xref:facturacion-electronica.adoc[]).
@@ -74,5 +75,5 @@ La identidad es OIDC en `auth.coderic.org`, con los clientes ya separados por br
 
 * No hay código instalable de ningún producto de Business. Los productos de Financial tienen fuentes parciales (xref:catalogo.adoc#fuentes[Fuentes de código]).
 * `coderic-engine` tiene un solo workflow, `OrganizationWorkflow`, con el paso `publish`. No orquesta cadenas entre productos ni guarda el directorio de partes.
-* Las rutas de producto de la consola de Business (`/crm`, `/erp`, `/hrm`, `/ccr`, `/lcm`, `/cms`) muestran un marcador vacío.
+* Las rutas de producto de la consola de Business (`/crm`, `/erp`, `/invoicing`, `/hrm`, `/ccr`, `/lcm`, `/cms`) muestran un marcador vacío.
 * `Coderic/Billing` hace hoy el trabajo de varios productos: cotiza, toma pedidos, despacha, mueve existencias, guarda proveedores, opera caja y remesas y conoce cuentas contables. Con la suite integrada, esas piezas pasan a Clientes, Recursos, Suministro, Banca y Contabilidad. Cómo se parte ese código está abierto (xref:decisiones.adoc[]).

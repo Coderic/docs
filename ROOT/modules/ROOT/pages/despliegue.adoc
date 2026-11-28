@@ -56,7 +56,7 @@ Mercadeo decidió *dos botones separados*, no un botón dividido. Adquirir y sol
 ====
 * Adquirir: `/dashboard/new?product=<producto>&action=acquire`.
 * Solicitar una demo: `/dashboard/new?product=<producto>&action=demo`.
-* En Business, `<producto>` es `crm`, `erp`, `hrm`, `ccr`, `lcm`, `cms` o `scm`. En Financial, `banking`, `accounting`, `invoicing`, `risks`, `fmi`, `compliance` o `security`. Si el asistente es un paquete compartido, la lista sale del portal, no va fija.
+* En Business, `<producto>` es `crm`, `erp`, `invoicing`, `hrm`, `ccr`, `lcm`, `cms` o `scm`. En Financial, `banking`, `accounting`, `risks`, `fmi`, `compliance` o `security`. Si el asistente es un paquete compartido, la lista sale del portal, no va fija.
 * La página no envía la modalidad.
 * El asistente de Financial vive en la consola de Financial, no en la de Business.
 ====
@@ -268,7 +268,8 @@ Despliegues recientes y cifras afines solo se publican si salen de un dato real 
 * Fuente de precios: https://github.com/Coderic/coderic.com/issues/27[coderic.com#27].
 * Página Prodaric OS: https://github.com/Coderic/coderic.com/issues/28[coderic.com#28].
 * Página Suministro: https://github.com/Coderic/coderic.com/issues/29[coderic.com#29].
-* Páginas de producto de Financial: https://github.com/Coderic/coderic.financial/issues/3[Banca], https://github.com/Coderic/coderic.financial/issues/4[Contabilidad], https://github.com/Coderic/coderic.financial/issues/5[Facturación], https://github.com/Coderic/coderic.financial/issues/6[Riesgos], https://github.com/Coderic/coderic.financial/issues/7[FMI], https://github.com/Coderic/coderic.financial/issues/8[Cumplimiento], https://github.com/Coderic/coderic.financial/issues/9[Seguridad]; portada: https://github.com/Coderic/coderic.financial/issues/10[coderic.financial#10]; subpáginas: https://github.com/Coderic/coderic.financial/issues/11[coderic.financial#11].
+* Página Facturación en Business: https://github.com/Coderic/coderic.com/issues/31[coderic.com#31] (clave `invoicing`, `/invoicing/`, `/es/invoicing/`). Dominio cerrado en https://github.com/Coderic/Coderic/issues/41[Coderic#41].
+* Páginas de producto de Financial: https://github.com/Coderic/coderic.financial/issues/3[Banca], https://github.com/Coderic/coderic.financial/issues/4[Contabilidad], https://github.com/Coderic/coderic.financial/issues/6[Riesgos], https://github.com/Coderic/coderic.financial/issues/7[FMI], https://github.com/Coderic/coderic.financial/issues/8[Cumplimiento], https://github.com/Coderic/coderic.financial/issues/9[Seguridad]; portada: https://github.com/Coderic/coderic.financial/issues/10[coderic.financial#10]; subpáginas: https://github.com/Coderic/coderic.financial/issues/11[coderic.financial#11]. La incidencia histórica de Facturación en Financial (https://github.com/Coderic/coderic.financial/issues/5[coderic.financial#5]) queda obsoleta como producto de ese portal: el comercial vive en Business.
 * Servicio Cloud de factura electrónica (página `/e-invoicing/`, no publicada hasta que firme y calcule el CUFE): https://github.com/Coderic/coderic.financial/issues/12[coderic.financial#12]. Detalle en xref:facturacion-electronica.adoc[].
 * Indexación: https://github.com/Coderic/coderic.com/issues/14[coderic.com#14] (`/dashboard/`), https://github.com/Coderic/coderic.com/issues/15[coderic.com#15] (Prodaric OS) y https://github.com/Coderic/coderic.financial/issues/2[coderic.financial#2].
 * Rumbo y decisiones de la suite: https://github.com/Coderic/Coderic/issues/37[Coderic/Coderic#37].

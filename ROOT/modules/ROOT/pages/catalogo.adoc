@@ -1,9 +1,11 @@
 = Catálogo y responsabilidades
 :description: Productos de Business y Financial, lo que guarda cada uno, con qué se conecta y de dónde sale su código.
 
-El catálogo tiene catorce productos: siete en Business y siete en Financial. El nombre corto es el del menú; el nombre completo es el `h1` de la página del producto. La clave es el `product` del asistente y del manifiesto (xref:despliegue.adoc[]).
+El catálogo tiene catorce productos en el plan de suite; hoy publica ocho en Business y seis en Financial. El nombre corto es el del menú; el nombre completo es el `h1` de la página del producto. La clave es el `product` del asistente y del manifiesto (xref:despliegue.adoc[]).
 
 Lo que guarda cada producto sale de su página, tal como la definen sus incidencias. Si un producto no está en esta lista, no guarda esa cosa.
+
+Facturar es operativo: el producto Facturación vive en Business. Financial no contiene lógica de facturación comercial. La firma tributaria, la bóveda de certificados y la transmisión a la autoridad son un servicio Cloud de Financial (xref:facturacion-electronica.adoc[]), aún sin página publicada.
 
 == Business
 
@@ -24,6 +26,12 @@ Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es
 | Planificación de Recursos Empresariales
 | Los materiales y el inventario, la producción y las compras, y los pedidos.
 | https://github.com/Coderic/coderic.com/issues/16[coderic.com#16]
+
+| Facturación
+| `invoicing`
+| Facturación
+| La factura comercial, con UBL 2.1 como fuente de verdad; la validación del documento UBL 2.1, en XML y JSON; la nota crédito que corrige una factura; el cliente, el importe y el impuesto de cada factura.
+| https://github.com/Coderic/coderic.com/issues/31[coderic.com#31]
 
 | Personal
 | `hrm`
@@ -56,7 +64,7 @@ Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es
 | https://github.com/Coderic/coderic.com/issues/29[coderic.com#29]
 |===
 
-Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management), CMS (Content Management System) y SCM (Supply Chain Management).
+Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), INV (Invoicing / Billing), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management), CMS (Content Management System) y SCM (Supply Chain Management).
 
 == Financial
 
@@ -77,12 +85,6 @@ Portal `https://financial.coderic.com`. Las páginas viven en `/<clave>/` (ingl�
 | Administración contable
 | Cada asiento en partida doble, corregido con asiento de reversa; el libro en uno de tres modos (xref:libros.adoc[]); los estados financieros, el balance de comprobación y los saldos; el registro de auditoría. Es dueña de la cartera.
 | https://github.com/Coderic/coderic.financial/issues/4[coderic.financial#4]
-
-| Facturación
-| `invoicing`
-| Facturación
-| La factura comercial y su validación; el cliente, el importe y el impuesto de cada factura.
-| https://github.com/Coderic/coderic.financial/issues/5[coderic.financial#5]
 
 | Riesgos
 | `risks`
@@ -111,6 +113,8 @@ Portal `https://financial.coderic.com`. Las páginas viven en `/<clave>/` (ingl�
 
 La portada de Financial (https://github.com/Coderic/coderic.financial/issues/10[coderic.financial#10]) no escribe texto nuevo sobre los productos: cada tarjeta lleva el nombre completo y una línea de lo que guarda. «Blockchain» sale una sola vez por idioma, y siempre como el modo Network de Contabilidad.
 
+Las rutas `/invoicing/` y `/es/invoicing/` en Financial redirigen (301) a Business. No hay producto comercial de facturación en Financial. Un producto de custodia o de factura electrónica Cloud se añadirá al catálogo Financial solo cuando exista y se publique (hoy bloqueado por coderic.financial#12).
+
 La factura electrónica ante las autoridades no es un producto del catálogo: es un servicio Cloud de Coderic Financial (xref:facturacion-electronica.adoc[]).
 
 == Lo que no guarda cada producto
@@ -126,7 +130,7 @@ La factura electrónica ante las autoridades no es un producto del catálogo: es
 | El maestro de artículos y sus precios (Recursos). Suministro se conecta con Recursos.
 
 | Facturación
-| Los asientos ni la cartera (Contabilidad). No localiza, no firma y no transmite a ninguna autoridad (servicio Cloud de factura electrónica).
+| Los asientos ni la cartera (Contabilidad). No localiza, no firma y no transmite a ninguna autoridad (servicio Cloud de factura electrónica en Financial). Facturación se conecta con Clientes y Recursos.
 
 | Seguridad
 | La evidencia de cumplimiento (Cumplimiento). Seguridad se conecta con Cumplimiento. No firma ante la autoridad.
@@ -158,20 +162,23 @@ Ningún producto tiene hoy artefacto publicado ni paquete Self Hosted. Lo que ex
 | Clientes, Recursos, Personal, Cuidado, Aprendizaje, Contenidos y Suministro
 | No hay repositorio de producto.
 
+| Facturación
+| `Coderic/Billing`, `Coderic/facturacion` (misma descripción y mismo árbol), `Prodaric/ubl-validator`. El conector de autoridad y la firma tributaria no son de este producto: van al servicio Cloud de Financial.
+
 | Banca
 | `Coderic/org.coderic.bank.gateway`, `.endpoint` y `.auth`, y `Coderic/org.coderic.iso20022.messages` (Java).
 
 | Contabilidad
 | `Prodaric/accounting` (PostgreSQL: libro diario inmutable, vistas y funciones) y `Prodaric/prodaric-accounting-prototype` (interfaz con datos de ejemplo).
 
-| Facturación
-| `Coderic/Billing`, `Coderic/facturacion` (misma descripción y mismo árbol), `Prodaric/ubl-validator`, `Coderic/org.coderic.dian.gateway` y `Coderic/org.coderic.ubl.ws`.
-
 | FMI
 | `Prodaric/prodaric-fmi-plan`, `Prodaric/prodaric-fmi-server` (Ada) y `Prodaric/prodaric-fmi-client` (C++). El servidor no expone red.
 
 | Riesgos, Cumplimiento y Seguridad
 | No hay repositorio de producto.
+
+| Servicio Cloud de factura electrónica (Financial)
+| `Coderic/org.coderic.dian.gateway`, `Coderic/org.coderic.ubl.ws`, y el plugin de autoridad en `Coderic/Billing` (a repartir; xref:decisiones.adoc[]).
 |===
 
 == Diferencias abiertas entre páginas y decisiones
