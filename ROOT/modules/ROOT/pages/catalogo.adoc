@@ -58,7 +58,7 @@ Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es
 | https://github.com/Coderic/coderic.com/issues/29[coderic.com#29]
 |===
 
-Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), INV (Invoicing / Billing), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management) y SCM (Supply Chain Management). Contenidos (CMS) ya no forma parte del catálogo de Business.
+Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), BILL (Billing), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management) y SCM (Supply Chain Management). Contenidos (CMS) ya no forma parte del catálogo de Business.
 
 == Financial
 
