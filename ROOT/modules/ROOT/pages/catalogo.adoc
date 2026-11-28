@@ -107,7 +107,7 @@ Portal `https://financial.coderic.com`. Las páginas viven en `/<clave>/` (ingl�
 
 La portada de Financial (https://github.com/Coderic/coderic.financial/issues/10[coderic.financial#10]) no escribe texto nuevo sobre los productos: cada tarjeta lleva el nombre completo y una línea de lo que guarda. «Blockchain» sale una sola vez por idioma, y siempre como el modo Network de Contabilidad.
 
-Las rutas `/invoicing/` y `/es/invoicing/` en Financial redirigen (301) a Business. No hay producto comercial de facturación en Financial. Un producto de custodia o de factura electrónica Cloud se añadirá al catálogo Financial solo cuando exista y se publique (hoy bloqueado por coderic.financial#12).
+Las rutas `/invoicing/`, `/es/invoicing/`, `/facturacion/` y `/es/facturacion/` en Financial redirigen (301) a Business (`/billing/` y `/es/billing/`). No hay producto comercial de facturación en Financial. Un producto de custodia o de factura electrónica Cloud se añadirá al catálogo Financial solo cuando exista y se publique (hoy bloqueado por coderic.financial#12).
 
 La factura electrónica ante las autoridades no es un producto del catálogo: es un servicio Cloud de Coderic Financial (xref:facturacion-electronica.adoc[]).
 

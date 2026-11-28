@@ -75,7 +75,7 @@ No se reabre aquí. El detalle está en cada página.
 
 * Suite integrada y responsabilidad única → xref:suite.adoc[]
 * Catálogo Business y Financial → xref:catalogo.adoc[]
-* Dominio de Facturación: producto comercial en Business (clave `invoicing`); Financial sin lógica de facturación comercial; firma tributaria, bóveda y transmisión a la autoridad = servicio Cloud de Financial → https://github.com/Coderic/Coderic/issues/41[Coderic#41] (https://github.com/Coderic/Coderic/issues/40[Coderic#40] es duplicado)
+* Dominio de Facturación: producto comercial en Business (clave `billing`); Financial sin lógica de facturación comercial; firma tributaria, bóveda y transmisión a la autoridad = servicio Cloud de Financial → https://github.com/Coderic/Coderic/issues/41[Coderic#41] (https://github.com/Coderic/Coderic/issues/40[Coderic#40] es duplicado)
 * Modos de libro distintos de las formas de adquirir → xref:libros.adoc[]
 * Núcleo UBL 2.5, perfiles DIAN / PEPPOL / EN 16931, un documento un dueño → xref:intercambio.adoc[]
 * Factura electrónica = servicio Cloud de Financial, no del producto Facturación → xref:facturacion-electronica.adoc[]

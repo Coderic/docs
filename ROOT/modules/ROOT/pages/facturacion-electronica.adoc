@@ -3,7 +3,7 @@
 
 La factura electrónica ante las autoridades tributarias es un *servicio Cloud de Coderic Financial*. No es parte del producto Facturación.
 
-* *Facturación* es un producto de *Business* (clave `invoicing`, rutas `https://coderic.com/invoicing/` y `/es/invoicing/`). Emite la factura en el núcleo UBL 2.5 de la suite (xref:intercambio.adoc[]). No localiza, no firma y no transmite a ninguna autoridad. Financial no guarda pantallas ni modelos de facturación comercial (https://github.com/Coderic/Coderic/issues/41[Coderic#41]).
+* *Facturación* es un producto de *Business* (clave `billing`, rutas `https://coderic.com/billing/` y `/es/billing/`). Emite la factura en el núcleo UBL 2.5 de la suite (xref:intercambio.adoc[]). No localiza, no firma y no transmite a ninguna autoridad. Financial no guarda pantallas ni modelos de facturación comercial (https://github.com/Coderic/Coderic/issues/41[Coderic#41]).
 * *El servicio Cloud* (Financial) toma esa factura, la localiza al perfil de la autoridad, la firma desde la bóveda, la transmite y gestiona sus eventos.
 
 Así, agregar una autoridad es agregar un perfil al servicio. Facturación no cambia.
@@ -39,7 +39,7 @@ El servicio no existe. La presentación ante la DIAN no funciona hoy:
 * `Prodaric/ubl-validator` detecta el perfil DIAN 1.9, pero el XSD de `sts:DianExtensions` está pendiente y CUFE y XAdES son parciales.
 * Hay dos piezas DIAN: el plugin TypeScript de `Coderic/Billing` y `Coderic/org.coderic.dian.gateway` en Java, cuyo README dice «Bank Gateway».
 * La página del servicio (https://github.com/Coderic/coderic.financial/issues/12[coderic.financial#12], rutas `/e-invoicing/` y `/es/e-invoicing/`) queda fuera del menú, solo On demand, y *no se publica* hasta que el servicio firme, calcule el CUFE y la autoridad acepte una presentación en habilitación.
-* La página de Facturación vive en Business. Ya no presenta la factura electrónica como parte del producto: cuando el servicio exista, añade una sola pregunta de conexión. Las rutas antiguas en Financial (`/invoicing/`, `/es/invoicing/`) redirigen a Business.
+* La página de Facturación vive en Business. Ya no presenta la factura electrónica como parte del producto: cuando el servicio exista, añade una sola pregunta de conexión. Las rutas antiguas en Financial (`/invoicing/`, `/es/invoicing/`, `/facturacion/`, `/es/facturacion/`) redirigen a Business (`/billing/`, `/es/billing/`).
 
 == Abierto
 
