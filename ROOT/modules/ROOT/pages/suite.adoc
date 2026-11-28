@@ -75,5 +75,5 @@ La identidad es OIDC en `auth.coderic.org`, con los clientes ya separados por br
 
 * No hay código instalable de ningún producto de Business. Los productos de Financial tienen fuentes parciales (xref:catalogo.adoc#fuentes[Fuentes de código]).
 * `coderic-engine` tiene un solo workflow, `OrganizationWorkflow`, con el paso `publish`. No orquesta cadenas entre productos ni guarda el directorio de partes.
-* Las rutas de producto de la consola de Business (`/crm`, `/erp`, `/invoicing`, `/hrm`, `/ccr`, `/lcm`, `/cms`) muestran un marcador vacío.
+* Las rutas de producto de la consola de Business (`/crm`, `/erp`, `/invoicing`, `/hrm`, `/ccr`, `/lcm`, `/scm`) muestran un marcador vacío.
 * `Coderic/Billing` hace hoy el trabajo de varios productos: cotiza, toma pedidos, despacha, mueve existencias, guarda proveedores, opera caja y remesas y conoce cuentas contables. Con la suite integrada, esas piezas pasan a Clientes, Recursos, Suministro, Banca y Contabilidad. Cómo se parte ese código está abierto (xref:decisiones.adoc[]).

@@ -1,7 +1,7 @@
 = Catálogo y responsabilidades
 :description: Productos de Business y Financial, lo que guarda cada uno, con qué se conecta y de dónde sale su código.
 
-El catálogo tiene catorce productos en el plan de suite; hoy publica ocho en Business y seis en Financial. El nombre corto es el del menú; el nombre completo es el `h1` de la página del producto. La clave es el `product` del asistente y del manifiesto (xref:despliegue.adoc[]).
+El catálogo publica siete productos en Business y seis en Financial. El nombre corto es el del menú; el nombre completo es el `h1` de la página del producto. La clave es el `product` del asistente y del manifiesto (xref:despliegue.adoc[]).
 
 Lo que guarda cada producto sale de su página, tal como la definen sus incidencias. Si un producto no está en esta lista, no guarda esa cosa.
 
@@ -51,12 +51,6 @@ Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es
 | El curso, quién lo sigue y el camino de estudio.
 | https://github.com/Coderic/coderic.com/issues/19[coderic.com#19]
 
-| Contenidos
-| `cms`
-| Sistema de Gestión de Contenidos
-| Qué publica la organización, qué quedó guardado y la página que sigue.
-| https://github.com/Coderic/coderic.com/issues/20[coderic.com#20]
-
 | Suministro
 | `scm`
 | Gestión de la Cadena de Suministro
@@ -64,7 +58,7 @@ Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es
 | https://github.com/Coderic/coderic.com/issues/29[coderic.com#29]
 |===
 
-Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), INV (Invoicing / Billing), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management), CMS (Content Management System) y SCM (Supply Chain Management).
+Las siglas en inglés son CRM (Customer Relationship Management), ERP (Enterprise Resource Planning), INV (Invoicing / Billing), HRM (Human Resource Management), CCR (Continuity of Care Record), LCM (Learning Content Management) y SCM (Supply Chain Management). Contenidos (CMS) ya no forma parte del catálogo de Business.
 
 == Financial
 
@@ -159,7 +153,7 @@ Ningún producto tiene hoy artefacto publicado ni paquete Self Hosted. Lo que ex
 |===
 | Producto | Fuente
 
-| Clientes, Recursos, Personal, Cuidado, Aprendizaje, Contenidos y Suministro
+| Clientes, Recursos, Facturación, Personal, Cuidado, Aprendizaje y Suministro
 | No hay repositorio de producto.
 
 | Facturación
