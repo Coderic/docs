@@ -28,7 +28,7 @@ Portal `https://coderic.com`. Las páginas viven en `/<clave>/` (inglés) y `/es
 | https://github.com/Coderic/coderic.com/issues/16[coderic.com#16]
 
 | Facturación
-| `invoicing`
+| `billing`
 | Facturación
 | La factura comercial, con UBL 2.1 como fuente de verdad; la validación del documento UBL 2.1, en XML y JSON; la nota crédito que corrige una factura; el cliente, el importe y el impuesto de cada factura.
 | https://github.com/Coderic/coderic.com/issues/31[coderic.com#31]
