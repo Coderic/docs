@@ -4,15 +4,6 @@
 ** xref:history.adoc[]
 ** xref:team.adoc[]
 
-* Construcción
-** xref:suite.adoc[]
-** xref:catalogo.adoc[]
-** xref:libros.adoc[]
-** xref:intercambio.adoc[]
-** xref:facturacion-electronica.adoc[]
-** xref:despliegue.adoc[]
-** xref:decisiones.adoc[]
-
 * Políticas
 ** https://coderic.org/policies.html[Centro de políticas — coderic.org]
 ** https://coderic.org/code-of-conduct.html[Código de conducta]
