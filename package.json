@@ -10,5 +10,9 @@
   },
   "dependencies": {
     "@antora/lunr-extension": "^1.0.0-alpha.10"
+  },
+  "overrides": {
+    "handlebars": "4.7.10",
+    "convict": "6.2.5"
   }
 }
