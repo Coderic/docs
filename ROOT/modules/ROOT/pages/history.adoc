@@ -54,7 +54,7 @@ Tras la reactivación en 2015, Coderic ha continuado evolucionando como organiza
 * https://coderic.cloud/[coderic.cloud] — Cloud
 * https://coderic.store/[coderic.store] — Store
 * https://coderic.net/[coderic.net] — Network
-* https://coderic.io/[coderic.io] — I/O
+* https://io.coderic.net/[io.coderic.net] — Coderic Hub
 * https://coderic.dev/[coderic.dev] — Development (incubadora)
 
 La organización mantiene su compromiso con el software libre, la innovación tecnológica y el desarrollo de soluciones personalizadas para empresas y emprendedores. Coderic continúa siendo una comunidad de profesionales apasionados por la tecnología, enfocados en proporcionar herramientas e integración tecnológica al alcance de todos.
