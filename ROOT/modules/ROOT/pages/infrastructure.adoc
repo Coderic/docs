@@ -44,10 +44,11 @@ Ocho portales, una corporación. Documentación canónica: https://docs.coderic.
 
 * *Propósito*: Redes de datos, MQTT, XMPP, APIs y estándares
 
-=== coderic.io — I/O
+=== io.coderic.net — Coderic Hub
 
-* *Propósito*: Entrada y salida de datos (distinto de .net)
-* *Alias transitorio*: io.coderic.net
+* *Propósito*: Infraestructura libre de comunicaciones (distinto de .net)
+* *Código de configuración*: IO
+* *Dominio reservado*: coderic.io
 
 === coderic.dev — Development
 
